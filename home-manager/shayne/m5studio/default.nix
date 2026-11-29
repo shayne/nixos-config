@@ -44,11 +44,6 @@ let
   '';
 in
 {
-  xdg.configFile."yeet/config.toml".text = ''
-    default_host = "yeet-minilab"
-    hosts = ["yeet-hetz"]
-  '';
-
   targets.darwin.currentHostDefaults."com.apple.screensaver".idleTime = 0;
 
   sops.secrets = {
