@@ -1,12 +1,5 @@
 { config, lib, pkgs, ... }:
 let
-  # The deployable service definitions live on minilab. This workspace gives
-  # the local CLI just the Catch endpoints it needs for fleet-wide status.
-  yeetHosts = pkgs.writeTextDir "yeet.toml" ''
-    version = 1
-    hosts = ["yeet-minilab", "yeet-hetz"]
-  '';
-
   # tmux is a second place where macOS launchd/audit sessions matter. Panes are
   # forked by the long-lived tmux server, not by whichever SSH client attaches to
   # it later. If that server was originally created from a normal macOS SSH
@@ -53,7 +46,7 @@ in
 {
   xdg.configFile."yeet/config.toml".text = ''
     default_host = "yeet-minilab"
-    workspaces = ["${yeetHosts}"]
+    hosts = ["yeet-hetz"]
   '';
 
   targets.darwin.currentHostDefaults."com.apple.screensaver".idleTime = 0;
