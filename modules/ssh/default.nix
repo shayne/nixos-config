@@ -24,7 +24,7 @@ in
         IdentityFile = "~/.orbstack/ssh/id_ed25519";
       };
 
-      "Match originalhost pve1 user yeet" = {
+      "Match originalhost minilab.home.arpa,10.0.4.2 user yeet" = {
         IdentityFile = "~/.ssh/id_mldsa44_ed25519";
         # Otherwise OpenSSH tries the agent's existing Ed25519 key first.
         IdentityAgent = "none";
