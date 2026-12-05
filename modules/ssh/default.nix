@@ -25,6 +25,12 @@
         # Otherwise OpenSSH tries the agent's existing Ed25519 key first.
         IdentityAgent = "none";
       };
+
+      # Yeet sets HostName to the guest's LAN or proxy address.
+      "Match originalhost yeet-minilab host 10.0.4.200,192.168.100.14 user ubuntu" = {
+        IdentityFile = "~/.ssh/id_mldsa44_ed25519";
+        IdentityAgent = "none";
+      };
     };
   };
 }
