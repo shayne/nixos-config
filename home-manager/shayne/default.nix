@@ -1,7 +1,8 @@
-{ config, inputs, lib, pkgs, myModulesPath, ... }:
+{ config, currentSystemName, inputs, lib, pkgs, myModulesPath, ... }:
 
 let
   inherit (pkgs.stdenv) isDarwin isLinux;
+  useGitHubP384 = builtins.elem currentSystemName [ "m5mbp" "m5studio" ];
 in
 {
   # Home-manager 22.11 requires this be set. We never set it so we have
@@ -87,8 +88,10 @@ in
   ];
 
   xdg.enable = true;
-  xdg.configFile."git/allowed_signers".text =
-    "79330+shayne@users.noreply.github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKxq71dQw4zBQAe3mtfiNwuCwP0Lu8x9PdRVxy2+T8Pw\n";
+  xdg.configFile."git/allowed_signers".text = ''
+    79330+shayne@users.noreply.github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKxq71dQw4zBQAe3mtfiNwuCwP0Lu8x9PdRVxy2+T8Pw
+    79330+shayne@users.noreply.github.com ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBFWGF/onZrjnXoZLOd02qAXZVUExQa0jWc64Ju79AM/ixUd04FOzYVjswrLpNzbWOHZAj3jcd6w/2yiggScq3LUs6Ud95frbDrZO+IHUCa2CWqzby3j7fjO5dMoxXBkS+w==
+  '';
   xdg.configFile."yeet/config.toml" = lib.mkIf isDarwin {
     text = ''
       default_host = "yeet-minilab"
@@ -120,11 +123,17 @@ in
       };
     };
 
+    ssh.settings."github.com ssh.github.com" = lib.mkIf useGitHubP384 {
+      IdentityFile = "~/.ssh/id_ecdsa";
+      IdentityAgent = "none";
+    };
+
     git = {
       enable = true;
       signing = {
         format = "ssh";
-        key = "${config.home.homeDirectory}/.ssh/id_ed25519.pub";
+        key = "${config.home.homeDirectory}/.ssh/"
+          + (if useGitHubP384 then "id_ecdsa" else "id_ed25519.pub");
         signByDefault = true;
       };
       settings = {
