@@ -1,12 +1,8 @@
-{ inputs, pkgs, ... }:
-let
-  # The main 26.05 pin predates the ML-DSA key format used by Yeet OS.
-  openssh = inputs.nixpkgs-ssh.legacyPackages.${pkgs.stdenv.hostPlatform.system}.openssh;
-in
+{ pkgs, ... }:
 {
   home.sessionPath = [ "$HOME/bin" ];
-  home.file."bin/ssh".source = "${openssh}/bin/ssh";
-  home.file."bin/ssh-keygen".source = "${openssh}/bin/ssh-keygen";
+  home.file."bin/ssh".source = "${pkgs.openssh}/bin/ssh";
+  home.file."bin/ssh-keygen".source = "${pkgs.openssh}/bin/ssh-keygen";
 
   programs.ssh = {
     enable = true;

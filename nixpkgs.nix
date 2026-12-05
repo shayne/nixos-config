@@ -1,6 +1,9 @@
 # A nixpkgs instance that is grabbed from the pinned nixpkgs commit in the lock file
 # Useful to avoid using channels when using legacy nix commands
-let lock = (builtins.fromJSON (builtins.readFile ./flake.lock)).nodes.nixpkgs.locked;
+let
+  lockFile = builtins.fromJSON (builtins.readFile ./flake.lock);
+  nixpkgsNode = lockFile.nodes.${lockFile.root}.inputs.nixpkgs;
+  lock = lockFile.nodes.${nixpkgsNode}.locked;
 in
 import (fetchTarball {
   url = "https://github.com/nixos/nixpkgs/archive/${lock.rev}.tar.gz";

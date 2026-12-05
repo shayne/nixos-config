@@ -38,7 +38,7 @@ in
       ]))
       ripgrep
       rlwrap
-      silver-searcher
+      silver-searcher-ng
       sops
       tree
       tui-use # TUI automation for terminal sessions
@@ -83,7 +83,6 @@ in
     (myModulesPath + "/fish")
     (myModulesPath + "/neovim")
     (myModulesPath + "/ssh")
-    (myModulesPath + "/starship")
     (myModulesPath + "/tree-sitter")
   ];
 
