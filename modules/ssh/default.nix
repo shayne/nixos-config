@@ -1,8 +1,12 @@
 { pkgs, ... }:
 {
-  home.sessionPath = [ "$HOME/bin" ];
-  home.file."bin/ssh".source = "${pkgs.openssh}/bin/ssh";
-  home.file."bin/ssh-keygen".source = "${pkgs.openssh}/bin/ssh-keygen";
+  home = {
+    sessionPath = [ "$HOME/bin" ];
+    file = {
+      "bin/ssh".source = "${pkgs.openssh}/bin/ssh";
+      "bin/ssh-keygen".source = "${pkgs.openssh}/bin/ssh-keygen";
+    };
+  };
 
   programs.ssh = {
     enable = true;

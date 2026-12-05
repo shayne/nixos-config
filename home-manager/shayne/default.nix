@@ -87,16 +87,20 @@ in
     (myModulesPath + "/tree-sitter")
   ];
 
-  xdg.enable = true;
-  xdg.configFile."git/allowed_signers".text = ''
-    79330+shayne@users.noreply.github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKxq71dQw4zBQAe3mtfiNwuCwP0Lu8x9PdRVxy2+T8Pw
-    79330+shayne@users.noreply.github.com ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBFWGF/onZrjnXoZLOd02qAXZVUExQa0jWc64Ju79AM/ixUd04FOzYVjswrLpNzbWOHZAj3jcd6w/2yiggScq3LUs6Ud95frbDrZO+IHUCa2CWqzby3j7fjO5dMoxXBkS+w==
-  '';
-  xdg.configFile."yeet/config.toml" = lib.mkIf isDarwin {
-    text = ''
-      default_host = "yeet-minilab"
-      hosts = ["yeet-hetz"]
-    '';
+  xdg = {
+    enable = true;
+    configFile = {
+      "git/allowed_signers".text = ''
+        79330+shayne@users.noreply.github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKxq71dQw4zBQAe3mtfiNwuCwP0Lu8x9PdRVxy2+T8Pw
+        79330+shayne@users.noreply.github.com ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBFWGF/onZrjnXoZLOd02qAXZVUExQa0jWc64Ju79AM/ixUd04FOzYVjswrLpNzbWOHZAj3jcd6w/2yiggScq3LUs6Ud95frbDrZO+IHUCa2CWqzby3j7fjO5dMoxXBkS+w==
+      '';
+      "yeet/config.toml" = lib.mkIf isDarwin {
+        text = ''
+          default_host = "yeet-minilab"
+          hosts = ["yeet-hetz"]
+        '';
+      };
+    };
   };
 
   # Home Manager's manpage generation currently forces options docs evaluation
