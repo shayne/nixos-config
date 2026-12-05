@@ -12,7 +12,7 @@
     enable = true;
     settings = {
       "*" = {
-        IdentityFile = "~/.ssh/id_ed25519";
+        IdentityFile = "~/.ssh/id_ecdsa";
         IdentitiesOnly = true;
         KexAlgorithms = "^mlkem768x25519-sha256";
       };
@@ -26,7 +26,6 @@
 
       "Match originalhost minilab.home.arpa,10.0.4.2 user yeet" = {
         IdentityFile = "~/.ssh/id_mldsa44_ed25519";
-        # Otherwise OpenSSH tries the agent's existing Ed25519 key first.
         IdentityAgent = "none";
       };
 
