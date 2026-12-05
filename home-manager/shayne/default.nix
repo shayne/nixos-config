@@ -68,7 +68,7 @@ in
       ET_NO_TELEMETRY = "1";
       PAGER = "less -FirSwX";
       MANPAGER = "${pkgs.bat}/bin/bat -l man -p";
-      SOPS_AGE_SSH_PRIVATE_KEY_FILE = "${config.home.homeDirectory}/.ssh/id_ed25519";
+      SOPS_AGE_KEY_FILE = config.sops.age.keyFile;
     };
 
     # Prevent the "Last login" message from showing up

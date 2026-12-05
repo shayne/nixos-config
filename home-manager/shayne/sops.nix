@@ -2,11 +2,9 @@
 
 {
   sops = {
-    age.sshKeyPaths = [ "${config.home.homeDirectory}/.ssh/id_ed25519" ];
+    age.keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
     defaultSopsFile = ../../secrets/shayne.yaml;
     defaultSopsFormat = "yaml";
-    environment.SOPS_AGE_SSH_PRIVATE_KEY_FILE =
-      "${config.home.homeDirectory}/.ssh/id_ed25519";
 
     secrets = {
       agents_md = {

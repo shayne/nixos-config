@@ -50,4 +50,4 @@
 
 ## Security & Configuration Tips
 - Treat [secrets/shayne.yaml](/Users/shayne/nixos-config/secrets/shayne.yaml) and [secrets/custom-fonts.tar.gz](/Users/shayne/nixos-config/secrets/custom-fonts.tar.gz) as sensitive. Edit them with `sops`; do not reintroduce legacy `git-crypt` or `*.enc.nix` workflows.
-- The repo decrypts secrets with `~/.ssh/id_ed25519` via `SOPS_AGE_SSH_PRIVATE_KEY_FILE`. Do not switch back to `keys.txt` or implicit key discovery unless the user explicitly asks for it.
+- The repo decrypts secrets with the native hybrid age identity at `~/.config/sops/age/keys.txt`. Shells and the font installer use `SOPS_AGE_KEY_FILE`. Keep the private identity outside Git and the Nix store.

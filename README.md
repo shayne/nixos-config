@@ -109,10 +109,13 @@ This repo stores secrets with `sops` + `age`.
   discovers it as global guidance. Edit the value with `sops secrets/shayne.yaml`
   and apply with `mise run` on each host. Start a new Codex session to load
   updated instructions. The plaintext stays outside the repository and Nix store.
-- Each host that needs to decrypt secrets must have the shared SSH private key at:
-  `~/.ssh/id_ed25519`
-- Shells export `SOPS_AGE_SSH_PRIVATE_KEY_FILE=~/.ssh/id_ed25519` so `sops
-  secrets/shayne.yaml` works without extra flags.
+- Before the first rebuild on a new Mac, securely restore the shared age identity
+  to `~/.config/sops/age/keys.txt` with mode `0600`. Its public recipient in
+  `.sops.yaml` uses hybrid ML-KEM-768 + X25519. Keep a recoverable private copy.
+- Home Manager sets `SOPS_AGE_KEY_FILE` to that path for shell use. The SOPS
+  LaunchAgent and the font installer use the same identity.
+- Older Git revisions encrypted to the Ed25519 recipient require the historical
+  SSH private key.
 - Edit shell secrets with `sops secrets/shayne.yaml`
 - On Darwin, Home Manager loads the SOPS LaunchAgent before restarting it to
   render updated secrets, avoiding an immediate unload/reload race in launchd.
