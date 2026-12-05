@@ -7,6 +7,7 @@ _:
       "*" = {
         IdentityFile = "~/.ssh/id_ed25519";
         IdentitiesOnly = true;
+        KexAlgorithms = "^mlkem768x25519-sha256";
       };
 
       "orb" = {
