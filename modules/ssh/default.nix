@@ -25,7 +25,7 @@ in
       };
 
       "Match originalhost pve1 user yeet" = {
-        IdentityFile = "~/.ssh/id_mldsa44_ed25519_yeet";
+        IdentityFile = "~/.ssh/id_mldsa44_ed25519";
         # Otherwise OpenSSH tries the agent's existing Ed25519 key first.
         IdentityAgent = "none";
       };
