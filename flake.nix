@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/release-26.05";
+    nixpkgs-ssh.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     nix-formatter-pack.url = "github:Gerschtli/nix-formatter-pack";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
