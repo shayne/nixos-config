@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "local-4090/qwen3.8-27b-local",
+  "model": "local-4090/qwen4-35b-a3b-local",
   "plugin": [
     "superpowers@git+https://github.com/obra/superpowers.git"
   ],
@@ -14,8 +14,8 @@
         "timeout": false
       },
       "models": {
-        "qwen3.8-27b-local": {
-          "name": "Qwen3.8 27B - NInfer RTX 4090",
+        "qwen4-35b-a3b-local": {
+          "name": "Qwen4 35B-A3B - NInfer RTX 4090",
           "reasoning": true,
           "tool_call": true,
           "interleaved": {
