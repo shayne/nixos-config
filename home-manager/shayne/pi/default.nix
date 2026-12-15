@@ -9,14 +9,7 @@ let
     dontNpmPrune = true;
   };
 
-  # OpenCode's checked-in configuration is the source of truth for the local
-  # provider. Pi translates that provider into its native models.json schema.
-  opencodeConfig = builtins.fromJSON (builtins.readFile ../m5mbp/opencode.json);
-  localModelParts = lib.splitString "/" opencodeConfig.model;
-  localProviderName = builtins.head localModelParts;
-  localModelId = lib.last localModelParts;
-  localProvider = opencodeConfig.provider.${localProviderName};
-  localModel = localProvider.models.${localModelId};
+  localModel = import ../local-inference.nix;
 
   # Exact npm versions and Git revisions stay pinned during package updates.
   # The pi-mcp-adapter pin is the v5.2.0 release commit, which supports Pi 1.0
@@ -111,8 +104,8 @@ let
   piTheme = "${piThemeLight}/${piThemeDark}";
 
   piSettings = {
-    defaultProvider = localProviderName;
-    defaultModel = localModelId;
+    defaultProvider = localModel.provider;
+    defaultModel = localModel.id;
     defaultThinkingLevel = "medium";
     thinkingBudgets = {
       minimal = 1024;
@@ -122,7 +115,7 @@ let
       xhigh = 64000;
     };
     hideThinkingBlock = true;
-    enabledModels = [ opencodeConfig.model ];
+    enabledModels = [ "${localModel.provider}/${localModel.id}" ];
 
     theme = piTheme;
     quietStartup = true;
@@ -196,18 +189,14 @@ let
   };
 
   piModels = {
-    providers.${localProviderName} = {
-      baseUrl = localProvider.options.baseURL;
+    providers.${localModel.provider} = {
+      inherit (localModel) baseUrl;
       api = "openai-completions";
       apiKey = "$LOCAL_LLM_API_KEY";
       models = [
         {
-          id = localModelId;
-          inherit (localModel) name;
-          reasoning = localModel.reasoning or false;
+          inherit (localModel) id name reasoning contextWindow maxTokens;
           input = [ "text" ];
-          contextWindow = localModel.limit.context;
-          maxTokens = localModel.limit.output;
           cost = {
             input = 0;
             output = 0;
@@ -401,8 +390,6 @@ let
     worktreeIsolation = false;
   };
 in
-assert builtins.length localModelParts == 2;
-assert localProvider.npm == "@ai-sdk/openai-compatible";
 lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
   home = {
     activation.piLegacySettingsBackup = lib.hm.dag.entryBefore [ "linkGeneration" ] ''

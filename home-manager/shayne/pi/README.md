@@ -1,10 +1,20 @@
 # Pi coding agent
 
 This shared Home Manager module installs Pi from the pinned
-[`numtide/llm-agents.nix`](https://github.com/numtide/llm-agents.nix) flake and
-translates the local provider from `../m5mbp/opencode.json` into Pi's native
-model schema. OpenCode remains the source of truth for the NInfer endpoint,
-default model, display name, and token limits.
+[`numtide/llm-agents.nix`](https://github.com/numtide/llm-agents.nix) flake on
+`m5mbp` and `m5studio`. Change the NInfer endpoint, model, or token limits in
+[`../local-inference.nix`](../local-inference.nix) and run `mise run` on each
+Mac. The same definition generates OpenCode's configuration on `m5mbp`.
+
+Both Macs need Tailscale access to `svc:ninfer` on TCP 443. The service
+proxies to NInfer on `llmbox`. The live tailnet policy grants access to
+`m5studio` by its Tailscale IPv4 and IPv6 addresses because another device
+shares its tag. If the Mac rejoins with new addresses, update that grant
+separately. Home Manager reads the API key from SOPS through the Pi wrapper.
+
+To verify the default model with a fresh request, run
+`pi --no-session --no-tools -p 'Reply with OK'`. A DNS failure for
+`ninfer.shayne.ts.net` can indicate missing service access.
 
 Pi runs in Node mode (`useBun = false` with `dontNpmPrune = true`) so the SDK
 dependency tree retained in the store package remains available to
