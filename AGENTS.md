@@ -49,5 +49,8 @@
 - Document package-specific configuration, implementation details, and troubleshooting in the relevant module's README or nearby documentation. A package change or activation on an active host alone does not require a root `README.md` update.
 
 ## Security & Configuration Tips
+- This repository is public. Keep private backend hostnames, network addresses, service topology, Tailscale grants, tag assignments, and policy maintenance commands out of tracked files, commit messages, and PRs. Keep operational details in private documentation.
+- Describe services by role in public docs and examples. Use placeholders for private values. An existing endpoint in the configuration does not authorize publishing details about the infrastructure behind it.
+- Before committing, review `git diff --cached` and the proposed commit message for infrastructure details, including comments and command examples. Before pushing, check the outgoing commits and their messages for the same information.
 - Treat [secrets/shayne.yaml](/Users/shayne/nixos-config/secrets/shayne.yaml) and [secrets/custom-fonts.tar.gz](/Users/shayne/nixos-config/secrets/custom-fonts.tar.gz) as sensitive. Edit them with `sops`; do not reintroduce legacy `git-crypt` or `*.enc.nix` workflows.
 - The repo decrypts secrets with the native hybrid age identity at `~/.config/sops/age/keys.txt`. Shells and the font installer use `SOPS_AGE_KEY_FILE`. Keep the private identity outside Git and the Nix store.

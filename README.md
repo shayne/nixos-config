@@ -65,10 +65,9 @@ hosts in this repo.
 ## Pi coding agent
 
 The shared `shayne` Home Manager profile installs `pi` from the pinned
-`numtide/llm-agents.nix` flake on every Mac. Both `m5mbp` and `m5studio` run Pi
-against NInfer on `llmbox`. OpenCode on `m5mbp` uses the same
-[model definition](home-manager/shayne/local-inference.nix). The local API key
-comes from the existing `local_llm_api_key` SOPS secret at runtime.
+`numtide/llm-agents.nix` flake on every Mac. Pi and OpenCode share a
+[local model definition](home-manager/shayne/local-inference.nix). The local
+API key comes from the existing `local_llm_api_key` SOPS secret at runtime.
 
 Home Manager owns Pi's settings, model catalog, extension configuration, and
 pinned package list. Pi still owns mutable authentication, sessions, and npm

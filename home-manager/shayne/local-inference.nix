@@ -1,4 +1,4 @@
-# NInfer on llmbox, shared by Pi on both Macs and OpenCode on m5mbp.
+# Shared local model settings for Pi and OpenCode.
 {
   provider = "local-4090";
   baseUrl = "https://ninfer.shayne.ts.net/v1";

@@ -7,23 +7,8 @@ This shared Home Manager module installs Pi from the pinned
 Mac. The same definition generates OpenCode's configuration on `m5mbp`.
 The Pi wrapper reads the API key from the Home Manager SOPS secret.
 
-Both Macs need Tailscale access to `svc:ninfer` on TCP 443. The service
-proxies to NInfer on `llmbox`. The live tailnet policy grants access to
-`m5studio` by its Tailscale IPv4 and IPv6 addresses because another device
-shares its tag. To regenerate the grant after an address change, run this
-on `m5studio` and replace the existing NInfer entry for that Mac in the
-tailnet policy's `grants` array. The command only prints the grant.
-
-```sh
-tailscale status --json | jq -e '
-  select(.Self.HostName == "m5studio" and .BackendState == "Running")
-  | {src: .TailscaleIPs, dst: ["svc:ninfer"], ip: ["tcp:443"]}
-'
-```
-
 To verify the default model with a fresh request, run
-`pi --no-session --no-tools -p 'Reply with OK'`. A DNS failure for
-`ninfer.shayne.ts.net` can indicate missing service access.
+`pi --no-session --no-tools -p 'Reply with OK'`.
 
 Pi runs in Node mode (`useBun = false` with `dontNpmPrune = true`) so the SDK
 dependency tree retained in the store package remains available to
