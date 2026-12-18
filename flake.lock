@@ -193,6 +193,22 @@
         "type": "github"
       }
     },
+    "homebrew-syscl-tap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797504614,
+        "narHash": "sha256-7W+VvbSWXfiFpl1HAWqt/lP4v3jLw8I9jCRm3eNs/BE=",
+        "owner": "syscl",
+        "repo": "homebrew-tap",
+        "rev": "32d96fba4d4f98dae224317a9ab21ca9626ff344",
+        "type": "github"
+      },
+      "original": {
+        "owner": "syscl",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
     "llm-agents": {
       "inputs": {
         "bun2nix": "bun2nix",
@@ -470,6 +486,7 @@
         "home-manager": "home-manager",
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
+        "homebrew-syscl-tap": "homebrew-syscl-tap",
         "llm-agents": "llm-agents",
         "neovim-nightly-overlay": "neovim-nightly-overlay",
         "nix-darwin": "nix-darwin",

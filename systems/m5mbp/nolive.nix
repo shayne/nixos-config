@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, inputs, pkgs, ... }:
 let
   user = config.system.primaryUser;
   logPath = "${config.users.users.${user}.home}/Library/Logs/NoLive.log";
@@ -13,6 +13,7 @@ let
   '';
 in
 {
+  nix-homebrew.taps."syscl/homebrew-tap" = inputs.homebrew-syscl-tap;
   homebrew.taps = [ "syscl/tap" ];
   homebrew.casks = [ "syscl/tap/nolive" ];
 

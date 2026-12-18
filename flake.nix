@@ -25,6 +25,7 @@
     nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
     homebrew-core = { url = "github:homebrew/homebrew-core"; flake = false; };
     homebrew-cask = { url = "github:homebrew/homebrew-cask"; flake = false; };
+    homebrew-syscl-tap = { url = "github:syscl/homebrew-tap"; flake = false; };
 
     llm-agents = {
       url = "github:numtide/llm-agents.nix";

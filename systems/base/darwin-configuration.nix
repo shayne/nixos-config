@@ -236,10 +236,6 @@ in
       SortColumn = "CPUUsage"; # Sort by CPU usage
       SortDirection = 0; # Sort order
     };
-    "com.apple.Safari" = {
-      UniversalSearchEnabled = false; # Don't send searches to Apple
-      SuppressSearchSuggestions = true; # Disable search suggestions
-    };
     "com.apple.AdLib" = {
       allowApplePersonalizedAdvertising = false; # Disable personalized ads
     };
@@ -264,6 +260,23 @@ in
       PMPrintingExpandedStateForPrint2 = true; # Expand print dialog
     };
   };
+
+  # macOS can deny access to Safari's container even during a root switch.
+  system.activationScripts.postActivation.text =
+    let
+      user = lib.escapeShellArg config.system.primaryUser;
+    in
+    ''
+      launchctl asuser "$(id -u -- ${user})" sudo --user=${user} --set-home -- /bin/sh -e <<'SAFARI'
+      prefs="$HOME/Library/Containers/com.apple.Safari/Data/Library/Preferences/com.apple.Safari.plist"
+      if [ -e "$prefs" ] && [ ! -w "$prefs" ]; then
+        echo "warning: Cannot write Safari preferences. Skipping Safari search settings." >&2
+      else
+        defaults write com.apple.Safari UniversalSearchEnabled -bool false
+        defaults write com.apple.Safari SuppressSearchSuggestions -bool true
+      fi
+      SAFARI
+    '';
 
   # zsh is the default shell on Mac and we want to make sure that we're
   # configuring the rc correctly with nix-darwin paths.
