@@ -39,6 +39,20 @@ in
     unstable.devenv
   ];
 
+  # Keep NoLive's label so `nolive grant` can restart the agent after approval.
+  launchd.agents.nolive = {
+    enable = true;
+    config = {
+      Label = "io.nolive.agent";
+      ProgramArguments = [ "/Applications/NoLive.app/Contents/MacOS/nolive" "daemon" ];
+      LimitLoadToSessionType = [ "Aqua" ];
+      RunAtLoad = true;
+      KeepAlive.SuccessfulExit = false;
+      StandardOutPath = "${config.home.homeDirectory}/Library/Logs/NoLive.log";
+      StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/NoLive.log";
+    };
+  };
+
   programs.fish = {
     shellAliases = {
       tailscale = "/Applications/Tailscale.app/Contents/MacOS/Tailscale";
