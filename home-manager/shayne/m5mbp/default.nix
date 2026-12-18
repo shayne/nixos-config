@@ -1,15 +1,6 @@
 { config, pkgs, ... }:
 let
   localModel = import ../local-inference.nix;
-  nolive = "/Applications/NoLive.app/Contents/MacOS/nolive";
-  noliveGrant = pkgs.writeShellScript "nolive-grant" ''
-    set -o pipefail
-    if ${nolive} status --json | ${pkgs.jq}/bin/jq -e '
-      .live_activity_api == true and (.live_activity_writable == false or .controlcenter_access == false)
-    ' >/dev/null; then
-      exec ${nolive} grant
-    fi
-  '';
 in
 {
   home.file."Library/Application Support/com.mitchellh.ghostty/config.ghostty" = {
@@ -47,30 +38,6 @@ in
 
     unstable.devenv
   ];
-
-  # Keep NoLive's label so `nolive grant` can restart the agent after approval.
-  launchd.agents.nolive = {
-    enable = true;
-    config = {
-      Label = "io.nolive.agent";
-      ProgramArguments = [ nolive "daemon" ];
-      LimitLoadToSessionType = [ "Aqua" ];
-      RunAtLoad = true;
-      KeepAlive.SuccessfulExit = false;
-      StandardOutPath = "${config.home.homeDirectory}/Library/Logs/NoLive.log";
-      StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/NoLive.log";
-    };
-  };
-
-  # Request access in the GUI session without blocking activation or looping on cancel.
-  launchd.agents.nolive-grant = {
-    enable = true;
-    config = {
-      ProgramArguments = [ "${noliveGrant}" ];
-      LimitLoadToSessionType = [ "Aqua" ];
-      RunAtLoad = true;
-    };
-  };
 
   programs.fish = {
     shellAliases = {
