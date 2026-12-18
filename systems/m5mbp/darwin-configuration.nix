@@ -58,6 +58,7 @@
     taps = [
       "homebrew/cask"
       "homebrew/core"
+      "syscl/tap"
     ];
     brews = [
       "bash"
@@ -108,6 +109,7 @@
       "stats"
       "steam"
       "swiftformat-for-xcode"
+      "syscl/tap/nolive"
       "telegram-desktop"
       "upscayl"
       "utm"
