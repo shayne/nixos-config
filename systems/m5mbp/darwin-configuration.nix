@@ -107,6 +107,7 @@
       "sf-symbols"
       "shureplus-motiv"
       "signal"
+      "sony-ps-remote-play"
       "spotify"
       "stats"
       "steam"
