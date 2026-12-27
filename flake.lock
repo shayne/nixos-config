@@ -193,6 +193,22 @@
         "type": "github"
       }
     },
+    "homebrew-pointfreeco-tap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1784837623,
+        "narHash": "sha256-tBO1LBDabuJp3orVKLXw4JeR606pg0pR3UlRLy0ZIMY=",
+        "owner": "pointfreeco",
+        "repo": "homebrew-tap",
+        "rev": "3ae7116a2dab341d5008e36844805490672a31e8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pointfreeco",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
     "homebrew-syscl-tap": {
       "flake": false,
       "locked": {
@@ -486,6 +502,7 @@
         "home-manager": "home-manager",
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
+        "homebrew-pointfreeco-tap": "homebrew-pointfreeco-tap",
         "homebrew-syscl-tap": "homebrew-syscl-tap",
         "llm-agents": "llm-agents",
         "neovim-nightly-overlay": "neovim-nightly-overlay",

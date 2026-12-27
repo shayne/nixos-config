@@ -113,13 +113,16 @@ in
     taps = with inputs; {
       "homebrew/homebrew-core" = homebrew-core;
       "homebrew/homebrew-cask" = homebrew-cask;
+      "pointfreeco/homebrew-tap" = homebrew-pointfreeco-tap;
     };
   };
 
+  homebrew.taps = [ "pointfreeco/tap" ];
   homebrew.brews = [
     "agent-browser"
     "container"
     "mas"
+    "pointfreeco/tap/pfw"
     "tmux"
   ];
   homebrew.casks = [
