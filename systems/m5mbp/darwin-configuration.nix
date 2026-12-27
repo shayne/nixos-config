@@ -41,6 +41,12 @@
   };
 
   system = {
+    # Homebrew's post-install sandbox needs libexec under the root-owned prefix.
+    activationScripts.setup-homebrew.text = lib.mkAfter ''
+      if [ ! -e "${config.homebrew.prefix}/libexec" ] && [ ! -L "${config.homebrew.prefix}/libexec" ]; then
+        /usr/bin/install -d -o ${config.nix-homebrew.user} -g ${config.nix-homebrew.group} -m 0775 "${config.homebrew.prefix}/libexec"
+      fi
+    '';
     defaults = {
       # Accessibility > Touch > Ignore Touch Gestures (also affects Sidecar).
       CustomUserPreferences."com.apple.universalaccess".SidecarTouchInputDisabled = true;
