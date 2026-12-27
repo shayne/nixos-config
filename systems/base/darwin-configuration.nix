@@ -120,6 +120,7 @@ in
   homebrew.taps = [ "pointfreeco/tap" ];
   homebrew.brews = [
     "agent-browser"
+    "cocoapods"
     "container"
     "mas"
     "pointfreeco/tap/pfw"
