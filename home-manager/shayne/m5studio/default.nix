@@ -45,6 +45,7 @@ let
 in
 {
   targets.darwin.currentHostDefaults."com.apple.screensaver".idleTime = 0;
+  targets.darwin.currentHostDefaults."com.apple.universalcontrol".Disable = true;
 
   sops.secrets = {
     beszel_agent_m5studio_key = { };

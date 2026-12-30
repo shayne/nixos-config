@@ -3,6 +3,8 @@ let
   localModel = import ../local-inference.nix;
 in
 {
+  targets.darwin.currentHostDefaults."com.apple.universalcontrol".Disable = true;
+
   home.file."Library/Application Support/com.mitchellh.ghostty/config.ghostty" = {
     force = true;
     text = ''
