@@ -113,6 +113,7 @@
       "sf-symbols"
       "shureplus-motiv"
       "signal"
+      "solidcraft"
       "sony-ps-remote-play"
       "spotify"
       "stats"
